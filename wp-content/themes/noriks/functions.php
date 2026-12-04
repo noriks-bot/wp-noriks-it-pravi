@@ -14,6 +14,7 @@ include(get_template_directory() . '/functions/acf-text-fix.php'); // popravki b
 include(get_template_directory() . '/functions/out-of-stock-notice.php'); // obvestilo ni na zalogi
 include(get_template_directory() . '/functions/phone-validate.php');
 include(get_template_directory() . '/functions/shop-filter-links.php'); // filtri kategorij brez YITH vticnika // nezno preverjanje telefonske stevilke
+include(get_template_directory() . '/functions/cart-nocache.php'); // stran kosarice se ne predpomni (LiteSpeed)
 include(get_template_directory() . '/functions/cart-notice.php'); // brez zelene vrstice "dodano v kosarico"
 include(get_template_directory() . '/functions/thankyou_upsell.php');
 include(get_template_directory() . '/functions/sidecart-mystery.php'); // stranska kosarica: 1x Mystery majica ob 2x (enkratna dopolnitev nastavitve)
