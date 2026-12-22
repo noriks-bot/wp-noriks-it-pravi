@@ -51,14 +51,20 @@ if ( $upsell_is_majice ) {
     );
     $upsell_title_text = 'Aggiungi magliette ora – 50% di sconto';
 } else {
-    $upsell_product_id = 2829; // Boxer grigi (siva verzija, ista struktura kot crna)
-    $upsell_name       = 'Boxer grigi';
+    // 22. 12. 2026 (Dejan): CRNE bokserice (prej sive 2829); ID po SKU, slike obstojecih izdelkov (crne, 3-paket, 5-paket)
+    $upsell_product_id = (int) wc_get_product_id_by_sku( 'NORIKS-BOXERS-BLACK' ) ?: 2781;
+    $upsell_name       = 'Boxer neri';
     $upsell_qty_prices = array( 1 => 4.99, 3 => 14.97, 5 => 24.95 );
-    $upsell_qty_names  = array( 1 => '1x Boxer grigio', 3 => '3x Boxer grigi', 5 => '5x Boxer grigi' );
+    $upsell_qty_names  = array( 1 => '1x Boxer nero', 3 => '3x Boxer neri', 5 => '5x Boxer neri' );
+    $s1_slika = function ( $sku ) {
+        $id  = (int) wc_get_product_id_by_sku( $sku );
+        $img = $id ? (int) get_post_thumbnail_id( $id ) : 0;
+        return $img ? (string) wp_get_attachment_image_url( $img, 'large' ) : get_template_directory_uri() . '/img/upsell/upsell-4x-crne.png';
+    };
     $upsell_qty_images = array(
-        1 => get_template_directory_uri() . '/img/upsell/siva-1x-v2.webp',
-        3 => get_template_directory_uri() . '/img/upsell/siva-3x-v2.png',
-        5 => get_template_directory_uri() . '/img/upsell/siva-5x-v2.png',
+        1 => $s1_slika( 'NORIKS-BOXERS-BLACK' ),
+        3 => $s1_slika( 'NORIKS-BOX-BLACK-3-PACK' ),
+        5 => $s1_slika( 'NORIKS-BOX-BLACK-5-PACK' ),
     );
     $upsell_title_text = 'Aggiungi boxer ora – 50% di sconto';
 }
